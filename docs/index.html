@@ -1565,6 +1565,7 @@ function reset(toLink=false){
  if(busy)return;file=null;linkMode=toLink;url='';until=0;$('picker').value='';$('address').value='';$('urlText').removeAttribute('href');fail();render()
 }
 function choose(files){
+ files=Array.from(files);
  if(busy||!files.length)return;
  reset(); if(files.length!==1)return fail(tr('Выбери один файл за раз.','Choose one file at a time.'));
  const f=files[0];
